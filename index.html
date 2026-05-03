@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Futbol Püşkü | Canlı Oyun Qurucusu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="stadium-overlay"></div>
+    <main class="app">
+      <header class="hero">
+        <h1>Peşəkar Futbol Püşkü</h1>
+        <p>Aşağıdakı komandaları seçərək canlı cütlükləri yaradın.</p>
+      </header>
+
+      <section class="panel live-matches-panel" aria-label="Canlı oyunlar">
+        <div class="panel-head">
+          <h2>Canlı Oyunlar</h2>
+          <div class="live-meta">
+            <span id="matchCount" class="match-count">0 Oyun</span>
+            <div class="actions">
+              <button id="undoBtn" class="action-btn" type="button">Geri Al</button>
+              <button id="resetBtn" class="action-btn danger" type="button">Sıfırla</button>
+            </div>
+          </div>
+        </div>
+        <div id="liveMatches" class="live-matches" role="list"></div>
+      </section>
+
+      <section class="panel teams-panel" aria-label="Komandalar">
+        <div class="panel-head">
+          <h2>Komandalar</h2>
+          <span class="hint">Əvvəl Ev sahibi, sonra Qonaq kimi seçin</span>
+        </div>
+        <div id="teamsGrid" class="teams-grid"></div>
+      </section>
+    </main>
+
+    <section id="celebrationOverlay" class="celebration-overlay" aria-live="polite" aria-hidden="true">
+      <div class="celebration-card">
+        <p class="celebration-kicker">Final</p>
+        <h3>Təbriklər! Püşk tamamlandı</h3>
+        <p>Bütün futbol cütlükləri formalaşdı. Hər komandaya uğurlar!</p>
+        <button id="celebrationCloseBtn" class="action-btn" type="button">Əla</button>
+      </div>
+      <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+    </section>
+
+    <template id="teamCardTemplate">
+      <button class="team-card" type="button">
+        <span class="logo-wrap">
+          <img class="team-logo" alt="" />
+        </span>
+        <span class="team-name"></span>
+      </button>
+    </template>
+
+    <template id="matchRowTemplate">
+      <article class="match-row" role="listitem">
+        <div class="match-team home">
+          <span class="logo-wrap">
+            <img class="team-logo home-logo" alt="" />
+          </span>
+          <span class="team-name home-name"></span>
+        </div>
+        <span class="vs-badge">VS</span>
+        <div class="match-team away empty">
+          <span class="logo-wrap">
+            <img class="team-logo away-logo" alt="" />
+          </span>
+          <span class="team-name away-name">Gözlənilir...</span>
+        </div>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
