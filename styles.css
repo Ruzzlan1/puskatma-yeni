@@ -324,6 +324,7 @@ body {
   text-align: left;
   font: inherit;
   cursor: pointer;
+  min-height: 56px;
   transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
 }
 
@@ -341,22 +342,23 @@ body {
 }
 
 .logo-wrap {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #ffffff;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #eef6f1 70%);
   flex-shrink: 0;
-  border: 2px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 3px 11px rgba(0, 0, 0, 0.26);
 }
 
 .team-logo {
-  width: 76%;
-  height: 76%;
+  width: 90%;
+  height: 90%;
   object-fit: contain;
+  object-position: center;
 }
 
 .team-logo:not([src]),
@@ -365,8 +367,8 @@ body {
 }
 
 .logo-fallback {
-  width: 84%;
-  height: 84%;
+  width: 88%;
+  height: 88%;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -377,8 +379,8 @@ body {
 }
 
 .waiting-spinner {
-  width: 62%;
-  height: 62%;
+  width: 68%;
+  height: 68%;
   border-radius: 50%;
   border: 2px solid rgba(17, 79, 42, 0.2);
   border-top-color: #118348;
@@ -416,5 +418,10 @@ body {
 
   .celebration-card {
     padding: 0.9rem;
+  }
+
+  .logo-wrap {
+    width: 42px;
+    height: 42px;
   }
 }
