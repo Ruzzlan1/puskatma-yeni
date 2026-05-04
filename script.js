@@ -73,9 +73,12 @@ function buildLogoCandidates(team) {
   });
 
   const candidates = [];
+  const basePaths = ["./assets/yeni-logolar", "./assets"];
   names.forEach((baseName) => {
-    fileExtensions.forEach((ext) => {
-      candidates.push(`./assets/${baseName}.${ext}`);
+    basePaths.forEach((basePath) => {
+      fileExtensions.forEach((ext) => {
+        candidates.push(`${basePath}/${baseName}.${ext}`);
+      });
     });
   });
   return candidates;
